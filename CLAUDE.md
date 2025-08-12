@@ -1,0 +1,1 @@
+- I'm building a lovable clone, but I want to use the claude-code sdk

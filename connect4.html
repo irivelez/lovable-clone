@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect 4</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .game-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .game-info {
+            margin-bottom: 30px;
+        }
+
+        .current-player {
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 15px 30px;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .current-player.red {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+        }
+
+        .current-player.yellow {
+            background: linear-gradient(135deg, #feca57, #ff9ff3);
+            color: #333;
+            box-shadow: 0 8px 25px rgba(254, 202, 87, 0.3);
+        }
+
+        .game-board {
+            background: linear-gradient(135deg, #4a69bd, #1e3799);
+            border-radius: 15px;
+            padding: 20px;
+            display: inline-block;
+            box-shadow: inset 0 8px 16px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .board-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 60px);
+            grid-template-rows: repeat(6, 60px);
+            gap: 8px;
+        }
+
+        .cell {
+            width: 60px;
+            height: 60px;
+            background: #f8f9fa;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cell:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .cell.red {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+            animation: dropIn 0.5s ease-out;
+        }
+
+        .cell.yellow {
+            background: linear-gradient(135deg, #feca57, #ff9ff3);
+            box-shadow: 0 8px 20px rgba(254, 202, 87, 0.4);
+            animation: dropIn 0.5s ease-out;
+        }
+
+        .cell.winning {
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes dropIn {
+            from {
+                transform: translateY(-300px);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            from {
+                transform: scale(1);
+            }
+            to {
+                transform: scale(1.1);
+                box-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+            }
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #26de81, #20bf6b);
+            color: white;
+            box-shadow: 0 8px 25px rgba(38, 222, 129, 0.3);
+        }
+
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(38, 222, 129, 0.4);
+        }
+
+        .winner-message {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            animation: celebrate 1s ease-in-out;
+        }
+
+        .winner-message.red {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+        }
+
+        .winner-message.yellow {
+            background: linear-gradient(135deg, #feca57, #ff9ff3);
+            color: #333;
+        }
+
+        .winner-message.tie {
+            background: linear-gradient(135deg, #636e72, #2d3436);
+            color: white;
+        }
+
+        @keyframes celebrate {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .column-hint {
+            display: grid;
+            grid-template-columns: repeat(7, 60px);
+            gap: 8px;
+            margin-bottom: 10px;
+            justify-content: center;
+        }
+
+        .column-btn {
+            width: 60px;
+            height: 30px;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .column-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .board-grid,
+            .column-hint {
+                grid-template-columns: repeat(7, 45px);
+            }
+
+            .cell,
+            .column-btn {
+                width: 45px;
+                height: 45px;
+            }
+
+            .board-grid {
+                grid-template-rows: repeat(6, 45px);
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .current-player {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>🔴 Connect 4 🟡</h1>
+        
+        <div class="game-info">
+            <div id="currentPlayer" class="current-player red">
+                Red Player's Turn
+            </div>
+        </div>
+
+        <div class="game-board">
+            <div class="column-hint">
+                <button class="column-btn" onclick="dropPiece(0)">1</button>
+                <button class="column-btn" onclick="dropPiece(1)">2</button>
+                <button class="column-btn" onclick="dropPiece(2)">3</button>
+                <button class="column-btn" onclick="dropPiece(3)">4</button>
+                <button class="column-btn" onclick="dropPiece(4)">5</button>
+                <button class="column-btn" onclick="dropPiece(5)">6</button>
+                <button class="column-btn" onclick="dropPiece(6)">7</button>
+            </div>
+            <div id="board" class="board-grid"></div>
+        </div>
+
+        <div class="buttons">
+            <button class="reset-btn" onclick="resetGame()">New Game</button>
+        </div>
+
+        <div id="winnerMessage"></div>
+    </div>
+
+    <script>
+        // Game state
+        let board = Array(6).fill().map(() => Array(7).fill(null));
+        let currentPlayer = 'red';
+        let gameOver = false;
+        let winner = null;
+
+        // Initialize the game
+        function initGame() {
+            const boardElement = document.getElementById('board');
+            boardElement.innerHTML = '';
+            
+            // Create cells (top to bottom, left to right)
+            for (let row = 0; row < 6; row++) {
+                for (let col = 0; col < 7; col++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'cell';
+                    cell.dataset.row = row;
+                    cell.dataset.col = col;
+                    cell.onclick = () => dropPiece(col);
+                    boardElement.appendChild(cell);
+                }
+            }
+            
+            updateCurrentPlayerDisplay();
+        }
+
+        // Drop a piece in the specified column
+        function dropPiece(col) {
+            if (gameOver) return;
+            
+            // Find the bottom-most empty row in this column
+            let targetRow = -1;
+            for (let row = 5; row >= 0; row--) {
+                if (board[row][col] === null) {
+                    targetRow = row;
+                    break;
+                }
+            }
+            
+            // If column is full, return
+            if (targetRow === -1) return;
+            
+            // Place the piece
+            board[targetRow][col] = currentPlayer;
+            
+            // Update the visual board
+            const cell = document.querySelector(`[data-row="${targetRow}"][data-col="${col}"]`);
+            cell.classList.add(currentPlayer);
+            
+            // Check for win
+            if (checkWin(targetRow, col)) {
+                gameOver = true;
+                winner = currentPlayer;
+                highlightWinningCells();
+                showWinnerMessage();
+            } else if (isBoardFull()) {
+                gameOver = true;
+                winner = 'tie';
+                showWinnerMessage();
+            } else {
+                // Switch players
+                currentPlayer = currentPlayer === 'red' ? 'yellow' : 'red';
+                updateCurrentPlayerDisplay();
+            }
+        }
+
+        // Check if there's a win starting from the last placed piece
+        function checkWin(row, col) {
+            const player = board[row][col];
+            
+            // Check all four directions: horizontal, vertical, diagonal1, diagonal2
+            const directions = [
+                [0, 1],   // horizontal
+                [1, 0],   // vertical
+                [1, 1],   // diagonal /
+                [1, -1]   // diagonal \
+            ];
+            
+            for (let [dRow, dCol] of directions) {
+                let count = 1; // Count the current piece
+                
+                // Check in positive direction
+                let r = row + dRow;
+                let c = col + dCol;
+                while (r >= 0 && r < 6 && c >= 0 && c < 7 && board[r][c] === player) {
+                    count++;
+                    r += dRow;
+                    c += dCol;
+                }
+                
+                // Check in negative direction
+                r = row - dRow;
+                c = col - dCol;
+                while (r >= 0 && r < 6 && c >= 0 && c < 7 && board[r][c] === player) {
+                    count++;
+                    r -= dRow;
+                    c -= dCol;
+                }
+                
+                if (count >= 4) {
+                    // Store winning direction for highlighting
+                    window.winningDirection = [dRow, dCol];
+                    window.winningStart = [row, col];
+                    return true;
+                }
+            }
+            
+            return false;
+        }
+
+        // Highlight the winning 4 pieces
+        function highlightWinningCells() {
+            const [dRow, dCol] = window.winningDirection;
+            const [startRow, startCol] = window.winningStart;
+            const player = board[startRow][startCol];
+            
+            // Find the actual start of the winning sequence
+            let sequences = [];
+            
+            // Check in positive direction from start
+            let count = 1;
+            let cells = [[startRow, startCol]];
+            
+            let r = startRow + dRow;
+            let c = startCol + dCol;
+            while (r >= 0 && r < 6 && c >= 0 && c < 7 && board[r][c] === player) {
+                cells.push([r, c]);
+                count++;
+                r += dRow;
+                c += dCol;
+            }
+            
+            // Check in negative direction from start
+            r = startRow - dRow;
+            c = startCol - dCol;
+            while (r >= 0 && r < 6 && c >= 0 && c < 7 && board[r][c] === player) {
+                cells.unshift([r, c]);
+                count++;
+                r -= dRow;
+                c -= dCol;
+            }
+            
+            // Highlight the first 4 consecutive pieces
+            for (let i = 0; i < Math.min(4, cells.length); i++) {
+                const [row, col] = cells[i];
+                const cell = document.querySelector(`[data-row="${row}"][data-col="${col}"]`);
+                cell.classList.add('winning');
+            }
+        }
+
+        // Check if the board is full
+        function isBoardFull() {
+            for (let col = 0; col < 7; col++) {
+                if (board[0][col] === null) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // Update the current player display
+        function updateCurrentPlayerDisplay() {
+            const playerDisplay = document.getElementById('currentPlayer');
+            playerDisplay.className = `current-player ${currentPlayer}`;
+            playerDisplay.textContent = `${currentPlayer === 'red' ? 'Red' : 'Yellow'} Player's Turn`;
+        }
+
+        // Show winner message
+        function showWinnerMessage() {
+            const messageElement = document.getElementById('winnerMessage');
+            
+            if (winner === 'tie') {
+                messageElement.className = 'winner-message tie';
+                messageElement.textContent = "It's a Tie! 🤝";
+            } else {
+                messageElement.className = `winner-message ${winner}`;
+                messageElement.textContent = `${winner === 'red' ? 'Red' : 'Yellow'} Player Wins! 🎉`;
+            }
+        }
+
+        // Reset the game
+        function resetGame() {
+            board = Array(6).fill().map(() => Array(7).fill(null));
+            currentPlayer = 'red';
+            gameOver = false;
+            winner = null;
+            
+            // Clear winner message
+            document.getElementById('winnerMessage').innerHTML = '';
+            
+            // Reset all cells
+            const cells = document.querySelectorAll('.cell');
+            cells.forEach(cell => {
+                cell.className = 'cell';
+            });
+            
+            updateCurrentPlayerDisplay();
+        }
+
+        // Initialize the game when page loads
+        initGame();
+    </script>
+</body>
+</html>
