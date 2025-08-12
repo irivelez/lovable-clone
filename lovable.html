@@ -511,28 +511,23 @@
                 this.showLoading();
 
                 try {
-                    console.log('Sending request to backend...');
+                    console.log('Starting streaming code generation...');
                     const result = await this.generateCodeAPI(prompt);
-                    console.log('Received response:', result);
+                    console.log('Code generation completed:', result);
                     
-                    if (result.success) {
-                        this.addMessage('assistant', 'I\'ve generated your code successfully!');
+                    // Add final code output if we have it
+                    if (result.success && result.output) {
                         this.addCodeOutput(result.output);
-                        if (result.cost || result.sessionId) {
-                            this.addMetaInfo(result);
-                        }
-                    } else {
-                        this.addMessage('assistant', `Sorry, I encountered an error: ${result.error}`);
                     }
                 } catch (error) {
-                    console.error('Error calling API:', error);
-                    this.addMessage('assistant', `Error: ${error.message}`);
+                    console.error('Error during code generation:', error);
+                    this.addMessage('system', `❌ Error: ${error.message}`);
                 } finally {
                     this.hideLoading();
                 }
             }
 
-            // Call the actual backend API
+            // Call the actual backend API with streaming
             async generateCodeAPI(prompt) {
                 const response = await fetch('/api/generate', {
                     method: 'POST',
@@ -546,7 +541,56 @@
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
 
-                return await response.json();
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+                let buffer = '';
+
+                return new Promise(async (resolve, reject) => {
+                    try {
+                        while (true) {
+                            const { done, value } = await reader.read();
+                            
+                            if (done) break;
+                            
+                            buffer += decoder.decode(value, { stream: true });
+                            const lines = buffer.split('\n');
+                            buffer = lines.pop() || ''; // Keep incomplete line in buffer
+                            
+                            for (const line of lines) {
+                                if (line.startsWith('data: ')) {
+                                    try {
+                                        const data = JSON.parse(line.slice(6));
+                                        console.log('Received update:', data);
+                                        
+                                        if (data.type === 'start' || data.type === 'status') {
+                                            this.addMessage('system', data.message);
+                                        } else if (data.type === 'assistant') {
+                                            this.addMessage('assistant', data.message);
+                                        } else if (data.type === 'tool') {
+                                            this.addMessage('system', data.message);
+                                        } else if (data.type === 'complete') {
+                                            this.addMessage('system', data.message);
+                                            if (data.result?.cost || data.result?.sessionId) {
+                                                this.addMetaInfo(data.result);
+                                            }
+                                            resolve(data.result);
+                                            return;
+                                        } else if (data.type === 'error') {
+                                            this.addMessage('system', data.message);
+                                            reject(new Error(data.error || 'Unknown error'));
+                                            return;
+                                        }
+                                    } catch (parseError) {
+                                        console.error('Error parsing SSE data:', parseError);
+                                    }
+                                }
+                            }
+                        }
+                    } catch (error) {
+                        console.error('Streaming error:', error);
+                        reject(error);
+                    }
+                });
             }
 
             showLoading() {

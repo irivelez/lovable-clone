@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { generateCodeWithClaude } from './generateCode.js';
+import { generateCodeWithClaude, generateCodeWithClaudeStreaming } from './generateCode.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -24,7 +24,7 @@ app.use(express.static(path.join(__dirname, '..'), {
     index: false  // Don't serve index.html automatically
 }));
 
-// API endpoint for code generation
+// API endpoint for code generation with streaming
 app.post('/api/generate', async (req, res) => {
     try {
         const { prompt } = req.body;
@@ -36,24 +36,51 @@ app.post('/api/generate', async (req, res) => {
             });
         }
 
-        console.log(`🚀 Generating code for prompt: "${prompt.substring(0, 100)}..."`);
+        console.log(`🚀 Starting code generation for: "${prompt.substring(0, 100)}..."`);
         
-        const result = await generateCodeWithClaude(prompt);
+        // Set up server-sent events
+        res.writeHead(200, {
+            'Content-Type': 'text/event-stream',
+            'Cache-Control': 'no-cache',
+            'Connection': 'keep-alive',
+            'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Headers': 'Cache-Control'
+        });
+
+        // Send initial message
+        res.write(`data: ${JSON.stringify({ type: 'start', message: '🚀 Starting code generation...' })}\n\n`);
+        
+        const result = await generateCodeWithClaudeStreaming(prompt, (update) => {
+            console.log(`📝 ${update.type}: ${update.message?.substring(0, 100)}...`);
+            res.write(`data: ${JSON.stringify(update)}\n\n`);
+        });
         
         if (result.success) {
-            console.log(`✅ Code generation successful! Cost: $${result.cost?.toFixed(4) || '0.00'}`);
+            console.log(`✅ Code generation completed! Cost: $${result.cost?.toFixed(4) || '0.00'}`);
+            res.write(`data: ${JSON.stringify({ 
+                type: 'complete', 
+                result,
+                message: '✅ Code generation completed successfully!'
+            })}\n\n`);
         } else {
             console.log(`❌ Code generation failed: ${result.error}`);
+            res.write(`data: ${JSON.stringify({ 
+                type: 'error', 
+                error: result.error,
+                message: `❌ Error: ${result.error}`
+            })}\n\n`);
         }
 
-        res.json(result);
+        res.end();
         
     } catch (error: any) {
         console.error('💥 Server error:', error);
-        res.status(500).json({
-            success: false,
-            error: error.message || 'Internal server error'
-        });
+        res.write(`data: ${JSON.stringify({ 
+            type: 'error', 
+            error: error.message,
+            message: `💥 Server error: ${error.message}`
+        })}\n\n`);
+        res.end();
     }
 });
 
