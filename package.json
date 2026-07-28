@@ -10,13 +10,17 @@
     "server": "npm run build && node dist/server.js",
     "dev": "tsc && node dist/server.js",
     "test": "node dist/test.js",
-    "test-api": "node dist/testApiKey.js"
+    "test-api": "node dist/testApiKey.js",
+    "test-nextjs": "npm run build && node dist/testNextJSGeneration.js",
+    "build-docker": "docker build -t lovable-clone/claude-code:latest ."
   },
   "dependencies": {
     "@anthropic-ai/claude-code": "^1.0.0",
+    "@daytonaio/sdk": "^0.25.5",
     "cors": "^2.8.5",
     "dotenv": "^17.2.1",
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "node-fetch": "^3.3.2"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",

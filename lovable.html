@@ -13,41 +13,136 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Open Sans', 'Helvetica Neue', sans-serif;
-            background: radial-gradient(circle at 20% 50%, #ff6b35 0%, transparent 50%),
-                        radial-gradient(circle at 80% 20%, #ff8cc8 0%, transparent 50%),
-                        radial-gradient(circle at 40% 80%, #4d79ff 0%, transparent 50%),
-                        linear-gradient(135deg, #667eea 0%, #764ba2 50%, #2c1810 100%);
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f3460 50%, #533483 75%, #e94560 100%);
             background-size: 100% 100%;
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Header Navigation */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .heart-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #ff6b35, #ff8cc8, #4d79ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.2s ease;
+        }
+
+        .nav-link:hover {
+            opacity: 0.8;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-primary {
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+
+        .btn-primary:hover {
+            background: white;
+        }
+
+        /* Main Content */
+        .main-container {
+            padding-top: 120px;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            color: white;
-            overflow-x: hidden;
-        }
-
-        .main-container {
-            max-width: 800px;
-            width: 90%;
             text-align: center;
-            padding: 0 20px;
+            padding-left: 20px;
+            padding-right: 20px;
         }
 
         .hero-section {
+            max-width: 800px;
             margin-bottom: 60px;
         }
 
         .hero-title {
-            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-size: clamp(3rem, 8vw, 5rem);
             font-weight: 700;
             line-height: 1.1;
             margin-bottom: 20px;
             letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         .hero-title .lovable-text {
-            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcf7f, #4d9fff);
+            background: linear-gradient(135deg, #ff6b35, #ff8cc8, #4d79ff);
             background-size: 300% 300%;
             -webkit-background-clip: text;
             background-clip: text;
@@ -55,13 +150,31 @@
             animation: colorShift 4s ease-in-out infinite;
         }
 
+        .hero-heart {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #ff6b35, #ff8cc8, #4d79ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
         @keyframes colorShift {
             0%, 100% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
         }
 
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
         .hero-subtitle {
-            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
             font-weight: 400;
             opacity: 0.9;
             margin-bottom: 50px;
@@ -70,14 +183,14 @@
 
         .input-container {
             position: relative;
-            max-width: 600px;
-            margin: 0 auto;
+            max-width: 700px;
+            width: 100%;
             background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 16px;
             padding: 8px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
         }
 
         .prompt-input {
@@ -164,10 +277,40 @@
             transform: none;
         }
 
-        .model-selector {
-            position: absolute;
-            bottom: -50px;
-            right: 0;
+        .input-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            padding: 0 8px;
+        }
+
+        .left-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .control-btn {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .right-controls {
             display: flex;
             align-items: center;
             gap: 8px;
@@ -183,6 +326,9 @@
             padding: 6px 12px;
             font-size: 12px;
             font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .loading-overlay {
@@ -250,7 +396,7 @@
             padding: 20px;
             border-bottom: 1px solid rgba(0, 0, 0, 0.1);
             display: flex;
-            justify-content: between;
+            justify-content: space-between;
             align-items: center;
         }
 
@@ -342,6 +488,14 @@
         }
 
         @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
             .chat-container {
                 top: 10px;
                 right: 10px;
@@ -349,11 +503,9 @@
                 width: auto;
                 max-height: 70vh;
             }
-        }
 
-        @media (max-width: 768px) {
             .main-container {
-                width: 95%;
+                padding-top: 100px;
             }
 
             .hero-title {
@@ -368,17 +520,18 @@
                 margin-bottom: 60px;
             }
 
-            .model-selector {
-                position: static;
-                justify-content: center;
-                margin-top: 20px;
+            .input-controls {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
             }
 
-            .result-content {
-                margin: 0;
-                padding: 20px;
-                border-radius: 0;
-                max-height: 100vh;
+            .left-controls {
+                justify-content: center;
+            }
+
+            .right-controls {
+                justify-content: center;
             }
         }
 
@@ -391,14 +544,45 @@
             .input-actions {
                 right: 12px;
             }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-heart {
+                width: 36px;
+                height: 36px;
+                font-size: 18px;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <a href="#" class="logo">
+            <div class="heart-icon">❤️</div>
+            Lovable
+        </a>
+        
+        <nav class="nav-links">
+            <a href="#" class="nav-link">Community</a>
+            <a href="#" class="nav-link">Pricing</a>
+            <a href="#" class="nav-link">Enterprise</a>
+            <a href="#" class="nav-link">Learn</a>
+            <a href="#" class="nav-link">Launched</a>
+        </nav>
+        
+        <div class="header-actions">
+            <a href="#" class="btn btn-secondary">Log in</a>
+            <a href="#" class="btn btn-primary">Get started</a>
+        </div>
+    </header>
+
     <div class="main-container">
         <div class="hero-section">
             <h1 class="hero-title">
-                Build something <span class="lovable-text">Lovable</span>
+                Build something <div class="hero-heart">❤️</div> <span class="lovable-text">Lovable</span>
             </h1>
             <p class="hero-subtitle">Create apps and websites by chatting with AI</p>
         </div>
@@ -420,9 +604,25 @@
                 </button>
             </div>
 
-            <div class="model-selector">
-                <span>🧠</span>
-                <span class="model-badge">Claude-3.5</span>
+            <div class="input-controls">
+                <div class="left-controls">
+                    <button class="control-btn">
+                        <span>+</span>
+                    </button>
+                    <button class="control-btn">
+                        <span>📷</span>
+                        Attach
+                    </button>
+                    <button class="control-btn">
+                        <span>🌐</span>
+                        Public
+                    </button>
+                </div>
+                
+                <div class="right-controls">
+                    <span>🧠</span>
+                    <span class="model-badge">GPT-5</span>
+                </div>
             </div>
         </div>
     </div>

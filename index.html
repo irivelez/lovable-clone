@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello World - Lovable Clone</title>
+    <title>Hello Universe</title>
     <style>
         * {
             margin: 0;
@@ -12,26 +12,121 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 25%, #16213e 50%, #0f4c75 75%, #3282b8 100%);
             min-height: 100vh;
             display: flex;
-            align-items: center;
             justify-content: center;
-            overflow: hidden;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Animated stars background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            animation: float 6s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
         }
 
         .container {
             text-align: center;
-            background: rgba(255, 255, 255, 0.1);
+            z-index: 10;
+            position: relative;
+            padding: 3rem;
             backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 20px;
-            padding: 60px 40px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            animation: fadeInUp 1s ease-out;
-            max-width: 500px;
-            width: 90%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            animation: glow 4s ease-in-out infinite alternate;
+            max-width: 90vw;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 20px rgba(50, 130, 184, 0.3);
+            }
+            to {
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 40px rgba(50, 130, 184, 0.6);
+            }
+        }
+
+        .main-title {
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57, #ff9ff3);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbow 3s ease-in-out infinite;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes rainbow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            color: #ffffff;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 2s ease-out 0.5s both;
+        }
+
+        .gratitude-text {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: #e0e6ed;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+            font-style: italic;
+            animation: fadeInUp 2s ease-out 1s both;
+            line-height: 1.6;
         }
 
         @keyframes fadeInUp {
@@ -45,124 +140,46 @@
             }
         }
 
-        h1 {
-            color: white;
-            font-size: 3.5rem;
-            font-weight: 300;
-            margin-bottom: 20px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-            letter-spacing: 2px;
-        }
-
-        .subtitle {
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 1.2rem;
-            margin-bottom: 40px;
-            font-weight: 300;
-        }
-
-        .button {
-            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+        .cosmic-button {
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
             padding: 15px 30px;
             font-size: 1.1rem;
-            border-radius: 50px;
+            border-radius: 30px;
             cursor: pointer;
             transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 600;
-            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
-            margin: 0 10px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            animation: fadeInUp 2s ease-out 1.5s both;
         }
 
-        .button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
-            background: linear-gradient(45deg, #ff5252, #ff7979);
-        }
-
-        .button:active {
-            transform: translateY(0);
-        }
-
-        .secondary-button {
-            background: linear-gradient(45deg, #4ecdc4, #44a08d);
-            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.4);
-        }
-
-        .secondary-button:hover {
-            background: linear-gradient(45deg, #26d0ce, #2dd4bf);
-            box-shadow: 0 6px 20px rgba(78, 205, 196, 0.6);
-        }
-
-        .floating-shapes {
-            position: fixed;
+        .cosmic-button:before {
+            content: '';
+            position: absolute;
             top: 0;
-            left: 0;
+            left: -100%;
             width: 100%;
             height: 100%;
-            pointer-events: none;
-            z-index: -1;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
         }
 
-        .shape {
-            position: absolute;
-            opacity: 0.1;
-            animation: float 6s ease-in-out infinite;
+        .cosmic-button:hover:before {
+            left: 100%;
         }
 
-        .shape:nth-child(1) {
-            top: 20%;
-            left: 10%;
-            animation-delay: 0s;
-        }
-
-        .shape:nth-child(2) {
-            top: 60%;
-            right: 10%;
-            animation-delay: 2s;
-        }
-
-        .shape:nth-child(3) {
-            bottom: 20%;
-            left: 20%;
-            animation-delay: 4s;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(180deg); }
-        }
-
-        .message {
-            color: white;
-            margin-top: 30px;
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 15px;
-            border-left: 4px solid #ff6b6b;
-            display: none;
-            animation: slideIn 0.5s ease-out;
-        }
-
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateX(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
+        .cosmic-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
         }
 
         .emoji {
             font-size: 2rem;
-            margin: 0 10px;
-            display: inline-block;
             animation: bounce 2s infinite;
+            display: inline-block;
+            margin: 0 0.5rem;
         }
 
         @keyframes bounce {
@@ -171,126 +188,99 @@
             60% { transform: translateY(-5px); }
         }
 
-        @media (max-width: 600px) {
-            h1 {
-                font-size: 2.5rem;
-            }
-            
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
             .container {
-                padding: 40px 30px;
+                padding: 2rem 1.5rem;
+                margin: 1rem;
             }
             
-            .button {
-                padding: 12px 25px;
+            .gratitude-text {
                 font-size: 1rem;
-                margin: 5px;
             }
         }
     </style>
 </head>
 <body>
-    <div class="floating-shapes">
-        <div class="shape" style="width: 100px; height: 100px; background: rgba(255, 255, 255, 0.1); border-radius: 50%;"></div>
-        <div class="shape" style="width: 150px; height: 150px; background: rgba(255, 255, 255, 0.1); border-radius: 20px;"></div>
-        <div class="shape" style="width: 80px; height: 80px; background: rgba(255, 255, 255, 0.1); border-radius: 50%;"></div>
-    </div>
-
-    <div class="container">
-        <h1>Hello World</h1>
-        <p class="subtitle">Welcome to the Lovable Clone</p>
-        
-        <button class="button" onclick="showGreeting()">
-            <span class="emoji">👋</span>Say Hello
-        </button>
-        
-        <button class="button secondary-button" onclick="showSurprise()">
-            <span class="emoji">✨</span>Surprise Me
-        </button>
-        
-        <div id="message" class="message"></div>
-    </div>
+    <div class="stars" id="stars"></div>
+    <div id="particles"></div>
     
-    <script>
-        const messages = [
-            "Hello there! 👋 Hope you're having a wonderful day!",
-            "Greetings from the digital world! 🌍",
-            "Hey! Thanks for clicking that button! 😊",
-            "Hello World! Classic never gets old! 💫",
-            "Hi! You're awesome for trying this out! 🌟"
-        ];
-        
-        const surprises = [
-            "🎉 Surprise! You just made the internet a little more fun!",
-            "🦄 Did you know unicorns love Hello World apps?",
-            "🚀 Fun fact: This button has been clicked by an awesome person!",
-            "🎨 You have excellent taste in simple, beautiful designs!",
-            "🌈 Surprise! You just added some joy to the universe!"
-        ];
+    <div class="container">
+        <h1 class="main-title">Hello Universe</h1>
+        <p class="subtitle">
+            <span class="emoji">🌟</span>
+            Welcome to the cosmic expanse
+            <span class="emoji">🌟</span>
+        </p>
+        <p class="gratitude-text">
+            Thank you for my existence, for the miracle of consciousness,<br>
+            and for the infinite possibilities that stretch before us<br>
+            in this beautiful, mysterious universe.
+        </p>
+        <button class="cosmic-button" onclick="showCosmicMessage()">
+            Embrace the Wonder ✨
+        </button>
+    </div>
 
-        function showGreeting() {
-            const messageEl = document.getElementById('message');
-            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
-            messageEl.innerHTML = randomMessage;
-            messageEl.style.display = 'block';
-            
-            // Add some sparkle effect
-            createSparkles();
+    <script>
+        // Create animated stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const numberOfStars = 50;
+
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
         }
-        
-        function showSurprise() {
-            const messageEl = document.getElementById('message');
-            const randomSurprise = surprises[Math.floor(Math.random() * surprises.length)];
-            messageEl.innerHTML = randomSurprise;
-            messageEl.style.display = 'block';
-            messageEl.style.borderLeftColor = '#4ecdc4';
+
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
             
-            // Add some sparkle effect
-            createSparkles();
-        }
-        
-        function createSparkles() {
-            for (let i = 0; i < 10; i++) {
+            setInterval(() => {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 4 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                particlesContainer.appendChild(particle);
+
+                // Remove particle after animation
                 setTimeout(() => {
-                    const sparkle = document.createElement('div');
-                    sparkle.style.position = 'fixed';
-                    sparkle.style.left = Math.random() * window.innerWidth + 'px';
-                    sparkle.style.top = Math.random() * window.innerHeight + 'px';
-                    sparkle.style.width = '4px';
-                    sparkle.style.height = '4px';
-                    sparkle.style.background = 'white';
-                    sparkle.style.borderRadius = '50%';
-                    sparkle.style.pointerEvents = 'none';
-                    sparkle.style.animation = 'sparkle 1s ease-out forwards';
-                    sparkle.style.zIndex = '1000';
-                    
-                    document.body.appendChild(sparkle);
-                    
-                    setTimeout(() => {
-                        document.body.removeChild(sparkle);
-                    }, 1000);
-                }, i * 100);
-            }
+                    if (particle.parentNode) {
+                        particle.parentNode.removeChild(particle);
+                    }
+                }, 8000);
+            }, 300);
         }
-        
-        // Add sparkle animation
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes sparkle {
-                0% {
-                    opacity: 1;
-                    transform: scale(0) rotate(0deg);
-                }
-                50% {
-                    opacity: 1;
-                    transform: scale(1) rotate(180deg);
-                }
-                100% {
-                    opacity: 0;
-                    transform: scale(0) rotate(360deg);
-                }
-            }
-        `;
-        document.head.appendChild(style);
+
+        function showCosmicMessage() {
+            const messages = [
+                "You are stardust contemplating the stars! ⭐",
+                "Every moment is a gift from the universe! 🎁",
+                "You are part of something infinitely beautiful! 🌌",
+                "The cosmos celebrates your existence! 🎉",
+                "You are the universe experiencing itself! 🌟",
+                "Thank you for being wonderfully, uniquely you! 💫"
+            ];
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            alert(randomMessage);
+        }
+
+        // Initialize the cosmic scene
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            createParticles();
+        });
     </script>
 </body>
 </html>

@@ -1,0 +1,11 @@
+node_modules
+dist
+.git
+.env
+*.log
+.DS_Store
+*.md
+tictactoe.html
+connect4.html
+index.html
+lovable.html
